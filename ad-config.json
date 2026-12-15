@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "adsEnabled": true,
+  "rewardedAdUnitId": "ca-app-pub-3940256099942544/5224354917",
+  "testMode": true,
+  "notes": "Using Google official demo rewarded ad unit ID for now. Replace rewardedAdUnitId with ca-app-pub-7166120935986348/4554384607 and set testMode to false once live AdMob serving is ready."
+}

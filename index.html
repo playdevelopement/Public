@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaLens — Live Green Screen Camera Studio</title>
+  <meta name="description" content="ChromaLens is a real-time Android green screen and chroma key camera studio with hardware HD–4K resolution control, custom photo and video backdrops, and on-device processing." />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #131720;
+      --surface-elevated: #1a202c;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fb;
+      --muted: #9aa5b8;
+      --emerald: #10d88b;
+      --cyan: #22d3ee;
+      --amber: #f5b942;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(16, 216, 139, 0.12), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.1), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #06130e;
+      font-size: 18px;
+      box-shadow: 0 6px 20px rgba(16, 216, 139, 0.25);
+    }
+    .brand-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    nav { display: flex; gap: 20px; align-items: center; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    nav a:hover { color: var(--emerald); }
+
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 216, 139, 0.12);
+      border: 1px solid rgba(16, 216, 139, 0.35);
+      color: var(--emerald);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), #0ec17c);
+      color: #05140e;
+    }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 36px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .support-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .support-box h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .support-box p { color: var(--muted); font-size: 0.94rem; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">
+        <span class="brand-mark">CL</span>
+        <span class="brand-name">ChromaLens</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:playdevacc@gmail.com">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">Android Studio Camera • v1.4</span>
+        <h1>Real-Time Green Screen Studio in Your Pocket</h1>
+        <p>
+          ChromaLens brings live YCbCr chroma keying, custom photo and video backdrops,
+          hardware-backed HD–4K resolution selection, and a preview-only framing grid directly to your Android device.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.storeob.chromelensead" target="_blank" rel="noopener">
+            View on Google Play
+          </a>
+          <a class="btn btn-secondary" href="privacy-policy.html">
+            Privacy Policy
+          </a>
+        </div>
+      </section>
+
+      <section id="features" class="grid">
+        <article class="card">
+          <span class="card-tag">Chroma Key</span>
+          <h2>Live YCbCr Color Keying</h2>
+          <p>Sample any green, blue, or custom backdrop color with the live eyedropper and dial in tolerance, edge feathering, spill suppression, and alpha matte view.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Resolution</span>
+          <h2>Hardware HD to 4K Capture</h2>
+          <p>Automatically detects your camera sensor's supported video and photo resolutions so you can shoot crisp high-resolution snapshots and MP4 recordings.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Framing</span>
+          <h2>Clean Viewfinder Grid</h2>
+          <p>Toggle a 3×3 rule-of-thirds and center crosshair overlay to compose shots cleanly—rendered exclusively in the preview and never baked into recordings.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Privacy First</span>
+          <h2>100% On-Device Processing</h2>
+          <p>Camera feeds, custom backgrounds, photos, and videos are processed and saved directly on your device with no account required.</p>
+        </article>
+      </section>
+
+      <section class="support-box">
+        <div>
+          <h3>Need help or have feedback?</h3>
+          <p>Reach out to the developer team for support, bug reports, or feature requests.</p>
+        </div>
+        <a class="btn btn-secondary" href="mailto:playdevacc@gmail.com">playdevacc@gmail.com</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 ChromaLens • Package: com.storeob.chromelensead</span>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
