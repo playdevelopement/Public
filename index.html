@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store OB — Camera &amp; Mixed-Reality Apps</title>
+  <meta name="description" content="Official site for Store OB. On-device camera and mixed-reality apps: ChromaLens for Android and LensRoom Quest for Meta Quest." />
+  <meta property="og:title" content="Store OB — Camera & Mixed-Reality Apps" />
+  <meta property="og:description" content="On-device creative camera tools built for privacy, speed, and zero cloud uploads: ChromaLens and LensRoom Quest." />
+  <meta property="og:image" content="https://storeob.com/assets/lenseroom-quest-hero.jpg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --emerald: #059669;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0f18;
+        --surface: #121926;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f3f6fb;
+        --muted: #9aa7ba;
+        --accent: #38bdf8;
+        --emerald: #10d88b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    header.site-nav {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      font-size: 0.94rem;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 64px 0 44px;
+      max-width: 720px;
+    }
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      padding-bottom: 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-media {
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #0d131f;
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-media img {
+      transform: scale(1.02);
+    }
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .meta-line {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .meta-emerald { color: var(--emerald); }
+    .meta-sky { color: var(--accent); }
+    .card h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      flex: 1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+      color: #06131a;
+      background: var(--accent);
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #03150e;
+    }
+    .btn:hover { opacity: 0.92; }
+    .principles {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .principles h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .principles p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 40px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">Store OB</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./chromalense/">ChromaLens</a>
+        <a href="./lenseroom-quest/">LensRoom Quest</a>
+        <a href="mailto:playdevacc@gmail.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Store OB Studio</div>
+      <h1>Camera &amp; mixed-reality tools built to run on your device.</h1>
+      <p class="lead">Fast, privacy-first creative apps for Android and Meta Quest. No accounts, no cloud uploads, and full control over every photo and video you capture.</p>
+    </section>
+
+    <section class="apps" aria-label="Applications">
+      <article class="card">
+        <a class="card-media" href="./chromalense/">
+          <img src="./assets/chromalense-hero.jpg" width="1280" height="720" alt="Smartphone on tripod demonstrating real-time green screen chroma keying" />
+        </a>
+        <div class="card-body">
+          <div class="meta-line meta-emerald">Android &middot; Google Play</div>
+          <h2>ChromaLens</h2>
+          <p>Live green screen and chroma key camera studio with real-time YCbCr keying, custom photo and video backdrops, and hardware-backed HD–4K recording.</p>
+          <div class="actions">
+            <a class="btn btn-emerald" href="./chromalense/">Explore App</a>
+            <a href="./chromalense/privacy/">Privacy</a>
+            <a href="./chromalense/terms/">Terms</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="./lenseroom-quest/">
+          <img src="./assets/lenseroom-quest-hero.jpg" width="1280" height="720" alt="LensRoom Quest mixed-reality stereo passthrough camera showcase" />
+        </a>
+        <div class="card-body">
+          <div class="meta-line meta-sky">Meta Quest &middot; Horizon Store</div>
+          <h2>LensRoom Quest</h2>
+          <p>Real-time stereo passthrough filters and VR180 capture for Meta Quest 3 and Quest 3S. 30 on-device filters, up to 4K side-by-side recording, and spatial photos.</p>
+          <div class="actions">
+            <a class="btn" href="./lenseroom-quest/">Explore App</a>
+            <a href="./lenseroom-quest/privacy/">Privacy</a>
+            <a href="./lenseroom-quest/terms/">Terms</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="principles" aria-label="Core Principles">
+      <div>
+        <h3>100% On-Device Media</h3>
+        <p>Camera feeds, keying, filters, and recordings stay on your device memory and local gallery — never uploaded to Store OB servers.</p>
+      </div>
+      <div>
+        <h3>No Accounts Required</h3>
+        <p>Open the app and start creating immediately. No logins, cloud subscriptions, or profiles.</p>
+      </div>
+      <div>
+        <h3>Transparent Legal Docs</h3>
+        <p>Every app ships with clear privacy policies, data-deletion instructions, and straightforward terms of service.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>&copy; 2026 Store OB &middot; Bengaluru, India</div>
+      <div class="footer-links">
+        <a href="mailto:playdevacc@gmail.com">playdevacc@gmail.com</a>
+        <a href="mailto:mail@storeob.com">mail@storeob.com</a>
+        <a href="./app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
